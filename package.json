@@ -1,0 +1,55 @@
+{
+  "name": "irish-dictionary",
+  "version": "1.0.0",
+  "description": "Irish-English dictionary with 2000+ entries across 22 categories. Zero dependencies. Fada-insensitive search. Tree-shakeable TypeScript.",
+  "keywords": [
+    "irish",
+    "gaelic",
+    "gaeilge",
+    "dictionary",
+    "focloir",
+    "language",
+    "i18n",
+    "localization"
+  ],
+  "author": "Macdara Mac Domhnaill <m4cd4r4@github>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/m4cd4r4/irish-dictionary.git"
+  },
+  "homepage": "https://github.com/m4cd4r4/irish-dictionary#readme",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./data": {
+      "import": "./dist/esm/data/irish-dictionary.js",
+      "require": "./dist/cjs/data/irish-dictionary.js",
+      "types": "./dist/types/data/irish-dictionary.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json",
+    "test": "node --experimental-vm-modules node_modules/.bin/jest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.5",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.3.3"
+  }
+}
